@@ -84,7 +84,7 @@ const CREATORS = {
   c52: {
     id: "c52", name: "Ayaka Uchida", role: "Team Leader / Subtitles / Translation",
     bio: "Team leader, subtitles and translation on Paradigm Shift's 48 Hour Film Project films. International liaison for the collective.",
-    awards: [], sns: {}, status: "In development", statusWork: "Next Paradigm Shift entry",
+    awards: [], sns: {}, status: "In production", statusWork: "HUMANS — Team Leader / Translation / Cast",
   },
   c6: {
     id: "c6", name: "Miho Barton", role: "Subtitles / Translation",
@@ -151,7 +151,7 @@ const CREATORS = {
     bio: "Filmmaker behind the Paradigm Shift collective. Writes in Japanese, shoots in English, and builds films inside 48-hour constraints.",
     awards: [],   /* festival results now come from the works' festival entries */
     sns: { Instagram: "#", X: "#", YouTube: "#" },
-    status: "In development", statusWork: "Next project",
+    status: "In production", statusWork: "HUMANS",
   },
   c2: {
     id: "c2", name: "Akari Mizuhara", role: "Actor", sample: true,
@@ -308,7 +308,7 @@ const WORKS = [
     poster: "tuner-poster.jpg",
     collective: "g1",
     genre: ["Drama"],               /* EDIT: real genre */
-    synopsis: "Made for the 48 Hour Film Project. Synopsis coming soon. A Paradigm Shift production.",
+    synopsis: "Made for Yes We Cannes 2025. Synopsis coming soon. A Paradigm Shift production.",
     credits: [
       { role: "Director", id: "c1" },   /* EDIT: confirm credits */
     ],
@@ -318,7 +318,7 @@ const WORKS = [
     likes: 38,
     views: 480,
     festival: [
-      { festival: "48 Hour Film Project", type: "selected", verified: false },
+      { festival: "Yes We Cannes", year: 2025, type: "selected", verified: false },
     ],
   },
   {
@@ -485,6 +485,19 @@ const WORKS = [
     ],
   },
   {
+    id: "w18", title: "Why Did Life Thrive?", year: 2026, min: 6,   /* EDIT: runtime, genre, credits */
+    collective: "g1", genre: [],
+    synopsis: "Made for the 48 Hour Film Project Global48 2026. Synopsis coming soon. A Paradigm Shift production.",
+    credits: [
+      { role: "Director", id: "c1" },   /* EDIT: confirm credits */
+      { role: "Team Leader / Subtitles", id: "c52" },
+    ],
+    editorsPick: false, hue: "#24332E", reviews: [], likes: 24, views: 290,
+    festival: [
+      { festival: "48 Hour Film Project", year: 2026, type: "selected", detail: "Global48", verified: true },
+    ],
+  },
+  {
     id: "w2",
     title: "The Pier",
     year: 2026, min: 15, sample: true,
@@ -586,10 +599,9 @@ ECHOES_CREW.forEach(([id, name, role]) => {
 
 /* Activity feed — derived from project updates, not a blog creators must write */
 const UPDATES = [
-  { who: "c1", kind: "Status", text: "Next project moved into development", when: "2d ago" },
-  { who: "g1", kind: "Festival", text: "Julia Never Dies — 48 Hour Film Project global round result added", when: "1w ago" },
-  { who: "c3", kind: "Production", text: "The Pier — edit locked", when: "2w ago" },
-  { who: "c2", kind: "Release", text: "Letters Arrive on Monday published", when: "3w ago" },
+  { who: "c1", kind: "Production", text: "HUMANS — script locked, production under way", when: "Nov 2026" },
+  { who: "g1", kind: "Festival", text: "Filmapalooza 2026 — trophies for Echoes and The Tuner", when: "Mar 2026" },
+  { who: "g1", kind: "Archive", text: "Why Did Life Thrive? — Global48 2026 record added", when: "Nov 2026" },
 ];
 
 /* Attach the full crew to the Echoes end-roll */
@@ -799,7 +811,7 @@ function Home({ works, avg, goWork, goCreator, goCollective }) {
               padding: "12px 14px", cursor: "pointer",
             }}>
               <StatusBadge status={c.status} />
-              <div style={{ fontSize: 13.5, fontWeight: 500, marginTop: 8 }}>{c.name}</div>
+              <div style={{ fontSize: 13.5, fontWeight: 500, marginTop: 8 }}>{c.name} {c.sample && <SampleBadge />}</div>
               <div style={{ fontSize: 12, color: T.sub, marginTop: 2 }}>{c.statusWork}</div>
             </div>
           );
