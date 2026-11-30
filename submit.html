@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Build your team's archive — The Screening Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0E0D0B; --surface: #181613; --surface2: #211E1A; --line: #2E2A24;
+    --text: #F1EBDD; --sub: #9A937F; --amber: #E0A458; --amber-dim: #8A6A3E;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: Archivo, sans-serif; }
+  ::selection { background: var(--amber); color: var(--bg); }
+  a { color: var(--amber); }
+  header {
+    display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap;
+    padding: 20px 22px 16px; border-bottom: 1px solid var(--line);
+  }
+  .logo { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 24px; letter-spacing: 1px; color: var(--text); text-decoration: none; }
+  .logo span { color: var(--amber); }
+  .tag { font-size: 10.5px; color: var(--sub); letter-spacing: 3px; text-transform: uppercase; }
+  main { max-width: 680px; margin: 0 auto; padding: 32px 22px 90px; }
+  h1 { font-family: "Cormorant Garamond", serif; font-size: 34px; font-weight: 700; margin: 0 0 10px; }
+  .lede { color: var(--sub); font-size: 14px; line-height: 1.8; margin: 0 0 8px; }
+  .lede b { color: var(--text); font-weight: 500; }
+  fieldset { border: 1px solid var(--line); border-radius: 3px; padding: 18px; margin: 26px 0 0; }
+  legend { font-family: "Cormorant Garamond", serif; font-size: 19px; font-weight: 700; padding: 0 10px; letter-spacing: 1px; }
+  label { display: block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--sub); margin: 16px 0 6px; }
+  label:first-of-type { margin-top: 4px; }
+  input[type="text"], input[type="email"], textarea {
+    width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line);
+    border-radius: 3px; padding: 11px 12px; font-size: 14px; font-family: Archivo, sans-serif;
+  }
+  input:focus, textarea:focus { outline: 2px solid var(--amber); outline-offset: 1px; }
+  textarea { resize: vertical; }
+  .hint { font-size: 12px; color: var(--sub); margin-top: 6px; line-height: 1.6; }
+  .check { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 0; font-size: 13.5px; line-height: 1.6; }
+  .check input { margin-top: 3px; accent-color: var(--amber); }
+  .check .req { color: var(--amber); }
+  button {
+    margin-top: 28px; background: var(--amber); color: var(--bg); border: none;
+    padding: 13px 34px; border-radius: 2px; font-size: 14px; font-weight: 700;
+    letter-spacing: 1px; cursor: pointer; font-family: Archivo, sans-serif;
+  }
+  button:disabled { background: var(--surface2); color: var(--sub); cursor: default; }
+  button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .status { margin-top: 18px; font-size: 14px; line-height: 1.7; display: none; padding: 14px 16px; border-radius: 3px; }
+  .status.ok { display: block; background: var(--surface); border: 1px solid var(--amber-dim); }
+  .status.err { display: block; background: var(--surface); border: 1px solid var(--line); color: var(--sub); }
+  .hp { position: absolute; left: -9999px; top: -9999px; }
+  footer { border-top: 1px solid var(--line); padding: 18px 22px; font-size: 11px; color: var(--sub); letter-spacing: 1px; }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="./">The Screening Room<span>.</span></a>
+  <span class="tag">Build your team's archive</span>
+</header>
+
+<main>
+  <h1>Your filmography, in one official record</h1>
+  <p class="lede">
+    Tell us about your team and your films. We build your archive with you:
+    <b>every film gets its page</b>, <b>every person in the credits gets a profile</b>, and
+    <b>festival selections and awards are recorded permanently</b>.
+    If you want, we also take care of listing your films on <b>TMDB and IMDb</b>,
+    so they show up on Letterboxd and everywhere else films are found.
+  </p>
+  <p class="lede">Free for film teams. We usually reply within 2 days.</p>
+
+  <form id="f" novalidate>
+    <fieldset>
+      <legend>Your team</legend>
+      <label for="team_name">Team / collective name *</label>
+      <input type="text" id="team_name" required maxlength="200" />
+      <label for="based_in">Based in</label>
+      <input type="text" id="based_in" maxlength="200" placeholder="City, country" />
+      <label for="team_links">Links</label>
+      <input type="text" id="team_links" maxlength="500" placeholder="Website, Instagram, YouTube…" />
+    </fieldset>
+
+    <fieldset>
+      <legend>You</legend>
+      <label for="contact_name">Your name *</label>
+      <input type="text" id="contact_name" required maxlength="200" />
+      <label for="contact_role">Your role on the team</label>
+      <input type="text" id="contact_role" maxlength="200" placeholder="Team leader, director, producer…" />
+      <label for="contact_email">Email *</label>
+      <input type="email" id="contact_email" required maxlength="320" />
+    </fieldset>
+
+    <fieldset>
+      <legend>Your films</legend>
+      <label for="films_text">One film per line *</label>
+      <textarea id="films_text" rows="6" required maxlength="8000"
+        placeholder="Title — year — video link (YouTube/Vimeo) — festivals & awards&#10;e.g. Echoes — 2025 — youtu.be/… — 48HFP Los Angeles, Best Film (1st Place)"></textarea>
+      <div class="hint">
+        No video online? That's fine — a title and its festival record is enough to start.
+        Posters, stills and full credit lists can come later by email.
+      </div>
+      <div class="check"><input type="checkbox" id="wants_tmdb" />
+        <span>Please also list my films on <b>TMDB</b> for me (they then appear on Letterboxd automatically)</span></div>
+      <div class="check"><input type="checkbox" id="wants_imdb" />
+        <span>Please also help me list my films on <b>IMDb</b></span></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>The rules</legend>
+      <div class="check"><input type="checkbox" id="consent_rules" required />
+        <span><span class="req">*</span> My films are 20 minutes or shorter and have English subtitles (or are in English)</span></div>
+      <div class="check"><input type="checkbox" id="consent_promo" required />
+        <span><span class="req">*</span> I hold the rights to these films (including music) and allow The Screening Room
+        to show them via their public video links and use short excerpts and stills to promote them</span></div>
+    </fieldset>
+
+    <label class="hp" for="website">Leave this empty</label>
+    <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" />
+
+    <button id="go" type="submit">Send</button>
+    <div id="ok" class="status">Received. We'll get back to you at the email you gave, usually within 2 days. In the meantime, have a look at <a href="./">how a finished archive looks</a>.</div>
+    <div id="err" class="status">Sending failed. Please try again in a few minutes.</div>
+  </form>
+</main>
+
+<footer>THE SCREENING ROOM — THE MASTER RECORD FOR INDEPENDENT FILM TEAMS</footer>
+
+<script>
+(function () {
+  var SUPABASE_URL = "https://hpkypntsqalhidiuvnnn.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_HOqB0ksER0fkbd89wp17WQ_HX_N1Zl6";
+
+  var f = document.getElementById("f");
+  var go = document.getElementById("go");
+  var ok = document.getElementById("ok");
+  var err = document.getElementById("err");
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  var c = function (id) { return document.getElementById(id).checked; };
+
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    ok.className = "status"; err.className = "status";
+
+    if (document.getElementById("website").value) return; // honeypot
+
+    if (!v("team_name") || !v("contact_name") || !v("contact_email") || !v("films_text")
+        || !c("consent_rules") || !c("consent_promo")) {
+      err.textContent = "Please fill in the required fields (*) and tick both boxes under The rules.";
+      err.className = "status err";
+      return;
+    }
+
+    go.disabled = true;
+    go.textContent = "Sending…";
+
+    fetch(SUPABASE_URL + "/rest/v1/team_submissions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_KEY,
+        "Authorization": "Bearer " + SUPABASE_KEY,
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify({
+        team_name: v("team_name"),
+        based_in: v("based_in") || null,
+        team_links: v("team_links") || null,
+        contact_name: v("contact_name"),
+        contact_email: v("contact_email"),
+        contact_role: v("contact_role") || null,
+        films_text: v("films_text"),
+        wants_tmdb: c("wants_tmdb"),
+        wants_imdb: c("wants_imdb"),
+        consent_rules: c("consent_rules"),
+        consent_promo: c("consent_promo")
+      })
+    }).then(function (r) {
+      if (r.status === 201) {
+        f.querySelectorAll("fieldset, button").forEach(function (el) { el.style.display = "none"; });
+        ok.className = "status ok";
+      } else { throw new Error("HTTP " + r.status); }
+    }).catch(function () {
+      err.textContent = "Sending failed. Please try again in a few minutes.";
+      err.className = "status err";
+      go.disabled = false;
+      go.textContent = "Send";
+    });
+  });
+})();
+</script>
+</body>
+</html>

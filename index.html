@@ -7,14 +7,14 @@
 <title>The Screening Room — Where films and filmmakers get found</title>
 <meta property="og:type" content="website" />
 <meta property="og:title" content="The Screening Room" />
-<meta property="og:description" content="Where films and filmmakers get found. Short films, structured credits, festival results, and the people behind them." />
+<meta property="og:description" content="The master record for independent film teams. Films, credits, festival results and the people behind them — in one official archive." />
 <meta property="og:url" content="https://anyaayaka.github.io/the-screening-room/" />
 <meta property="og:image" content="https://anyaayaka.github.io/the-screening-room/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="The Screening Room" />
-<meta name="twitter:description" content="Where films and filmmakers get found. Short films, structured credits, festival results, and the people behind them." />
+<meta name="twitter:description" content="The master record for independent film teams. Films, credits, festival results and the people behind them — in one official archive." />
 <meta name="twitter:image" content="https://anyaayaka.github.io/the-screening-room/og-image.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -719,7 +719,7 @@ function App() {
         </div>
         <nav style={{ marginLeft: "auto", display: "flex", gap: 18, fontSize: 12.5, color: T.sub }}>
           <span onClick={goHome} style={{ cursor: "pointer", color: view.page === "home" ? T.amber : T.sub }}>Discover</span>
-          <span style={{ cursor: "pointer" }}>Submit a film</span>
+          <a href="submit.html" style={{ color: T.amber, textDecoration: "none" }}>Build your archive</a>
         </nav>
       </header>
 
@@ -936,7 +936,15 @@ function WorkPage({ work, avg, liked, toggleLike, goCreator, goWork, goCollectiv
           padding: "6px 14px", borderRadius: 999, fontSize: 12.5,
         }}>♥ {work.likes}</button>
       </div>
-      <div style={{ display: "flex", gap: 8, margin: "8px 0 16px", flexWrap: "wrap" }}>{work.genre.map((g) => <Tag key={g}>{g}</Tag>)}</div>
+      <div style={{ display: "flex", gap: 8, margin: "8px 0 16px", flexWrap: "wrap" }}>
+        {work.genre.map((g) => <Tag key={g}>{g}</Tag>)}
+        {work.links && Object.keys(work.links).map((k) => (
+          <a key={k} href={work.links[k]} target="_blank" rel="noreferrer" style={{
+            fontSize: 11, padding: "3px 10px", border: `1px solid ${T.amberDim}`,
+            borderRadius: 999, color: T.amber, letterSpacing: 1, textDecoration: "none",
+          }}>{k} ↗</a>
+        ))}
+      </div>
       <p style={{ color: T.text, fontSize: 14, lineHeight: 1.9, maxWidth: 640, opacity: 0.9 }}>{work.synopsis}</p>
 
       <SectionTitle>Credits</SectionTitle>
