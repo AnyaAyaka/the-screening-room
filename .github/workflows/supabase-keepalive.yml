@@ -15,14 +15,6 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Probe REST gateway
-        run: |
-          code=$(curl -s -o /tmp/body -w "%{http_code}" \
-            -H "apikey: sb_publishable_HOqB0ksER0fkbd89wp17WQ_HX_N1Zl6" \
-            "https://hpkypntsqalhidiuvnnn.supabase.co/rest/v1/")
-          echo "REST gateway HTTP $code"
-          head -c 300 /tmp/body; echo
-          test "$code" = "200"
       - name: Probe submissions table
         run: |
           code=$(curl -s -o /tmp/body -w "%{http_code}" \
@@ -30,5 +22,9 @@ jobs:
             "https://hpkypntsqalhidiuvnnn.supabase.co/rest/v1/team_submissions?select=id&limit=1")
           echo "team_submissions HTTP $code"
           head -c 300 /tmp/body; echo
-          # 200 = table exists (RLS hides rows, empty list is fine)
-          # 404/401/42P01-style body = table missing or no access; do not fail the keepalive for this
+          # 200 = table exists and gateway is up (RLS hides rows; empty list is fine)
+          # 404 = gateway up, table missing. Fail only when the gateway itself is unreachable (5xx).
+          case "$code" in
+            2*|401|404) exit 0 ;;
+            *) exit 1 ;;
+          esac
