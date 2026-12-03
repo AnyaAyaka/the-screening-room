@@ -1,0 +1,27 @@
+name: Form smoke test
+
+# Sends one test submission exactly the way submit.html does (public key, anon role),
+# so we know the live form can write to Supabase. Run manually.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/form-smoke-test.yml"
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post a test submission as the public form would
+        run: |
+          code=$(curl -s -o /tmp/body -w "%{http_code}" \
+            -X POST "https://hpkypntsqalhidiuvnnn.supabase.co/rest/v1/team_submissions" \
+            -H "apikey: sb_publishable_HOqB0ksER0fkbd89wp17WQ_HX_N1Zl6" \
+            -H "Authorization: Bearer sb_publishable_HOqB0ksER0fkbd89wp17WQ_HX_N1Zl6" \
+            -H "Content-Type: application/json" \
+            -H "Prefer: return=minimal" \
+            -d '{"team_name":"SMOKE TEST","contact_name":"Automated test","contact_email":"test@example.com","films_text":"Test film","consent_rules":true,"consent_promo":true,"notes":"automated smoke test, safe to delete"}')
+          echo "insert HTTP $code"
+          cat /tmp/body; echo
+          test "$code" = "201"
