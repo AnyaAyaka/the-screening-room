@@ -1,30 +1,49 @@
 name: Supabase keepalive
 
-# Keeps the free-tier Supabase project from pausing, and doubles as a reachability probe.
+# Runs once a day. Two jobs in one:
+# 1. Keeps the free-tier Supabase project awake (a real database query every day).
+# 2. If any team submitted the archive form yesterday (UTC), opens a GitHub issue
+#    so the repo owner gets a notification. The issue only says how many came in,
+#    never names or emails, because this repo is public. Read the details in Supabase
+#    (table: team_submissions).
 # The key below is the public (publishable) key that already ships in submit.html.
+# It can only call submissions_yesterday(), which returns a number.
 
 on:
   schedule:
-    - cron: "17 3 * * 1,4"   # twice a week
+    - cron: "23 0 * * *"   # daily, 09:23 Tokyo
   push:
     paths:
       - ".github/workflows/supabase-keepalive.yml"
   workflow_dispatch:
 
+permissions:
+  issues: write
+
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Probe submissions table
+      - name: Count yesterday's submissions
+        id: count
         run: |
           code=$(curl -s -o /tmp/body -w "%{http_code}" \
+            -X POST "https://hpkypntsqalhidiuvnnn.supabase.co/rest/v1/rpc/submissions_yesterday" \
             -H "apikey: sb_publishable_HOqB0ksER0fkbd89wp17WQ_HX_N1Zl6" \
-            "https://hpkypntsqalhidiuvnnn.supabase.co/rest/v1/team_submissions?select=id&limit=1")
-          echo "team_submissions HTTP $code"
-          head -c 300 /tmp/body; echo
-          # 200 = table exists and gateway is up (RLS hides rows; empty list is fine)
-          # 404 = gateway up, table missing. Fail only when the gateway itself is unreachable (5xx).
-          case "$code" in
-            2*|401|404) exit 0 ;;
-            *) exit 1 ;;
-          esac
+            -H "Content-Type: application/json" \
+            -d '{}')
+          echo "rpc HTTP $code"
+          cat /tmp/body; echo
+          test "$code" = "200"
+          echo "n=$(cat /tmp/body | tr -dc '0-9')" >> "$GITHUB_OUTPUT"
+
+      - name: Notify if new submissions
+        if: steps.count.outputs.n != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ steps.count.outputs.n }}
+        run: |
+          day=$(date -u -d yesterday +%Y-%m-%d)
+          gh api repos/${{ github.repository }}/issues \
+            -f title="New archive submissions: $N ($day)" \
+            -f body="$N team(s) sent the archive form on $day (UTC). Details are in Supabase, project screening-room, table team_submissions. Close this issue once handled."
